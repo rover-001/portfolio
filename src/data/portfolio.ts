@@ -23,13 +23,38 @@ export interface ProjectEntry {
 
 export const FOUNDER = {
   name: "Parth Sharma",
-  heroLine: "Founder & systems engineer building products that last.",
+  heroLine:
+    "Founder & systems engineer helping teams ship fast Rust backends, native apps, and durable SaaS products.",
   email: "sharmaparth.developer@gmail.com",
   github: "https://github.com/rover-001",
   linkedin: "https://www.linkedin.com/in/itzparthsharma",
   discord: "https://discord.gg/sauHKcy2Zc",
   resume: "/assets/aistudio/sharmaparth_resume_172b1f51.pdf",
 };
+
+export const ABOUT_BIO =
+  "Co-founder & CTO at Yapster and HireCode, and B.Tech Computer Science student at Amritsar Group of Colleges. I partner with founders and engineering teams to turn hard technical problems into fast, inspectable software — from Rust internals and native desktop tools to multi-tenant SaaS products in production.";
+
+export const ABOUT_CAPABILITIES = [
+  {
+    index: "01",
+    title: "Systems & Rust",
+    description:
+      "Async runtimes, reverse proxies, MCP tooling, Vulkan remoting, and high-throughput backends built for predictable performance.",
+  },
+  {
+    index: "02",
+    title: "SaaS & Product Engineering",
+    description:
+      "End-to-end architecture with TypeScript, Next.js, Node.js, and multi-tenant PostgreSQL — from first schema to paying users.",
+  },
+  {
+    index: "03",
+    title: "Native & AI Tooling",
+    description:
+      "Agentic desktop software, Wayland/Hyprland shells, and practical human-in-the-loop MCP workflows that stay fast and safe.",
+  },
+];
 
 export const FLAGSHIP_PROJECTS: ProjectEntry[] = [
   {

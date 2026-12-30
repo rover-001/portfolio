@@ -1,8 +1,10 @@
 import { useEffect } from "react";
 import { MotionConfig } from "framer-motion";
 import HeroShowcase from "@/components/HeroShowcase";
-import FounderStory from "@/components/FounderStory";
+import ProofStrip from "@/components/ProofStrip";
 import SelectedWork from "@/components/SelectedWork";
+import ServicesSection from "@/components/ServicesSection";
+import FounderStory from "@/components/FounderStory";
 import Footer from "@/components/Footer";
 import { FOUNDER } from "@/data/portfolio";
 
@@ -19,8 +21,10 @@ export default function App() {
     <MotionConfig reducedMotion="user">
       <main className="app-shell">
         <HeroShowcase />
-        <FounderStory />
+        <ProofStrip />
         <SelectedWork />
+        <ServicesSection />
+        <FounderStory />
         <Footer />
       </main>
     </MotionConfig>

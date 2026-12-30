@@ -1,6 +1,6 @@
 import { motion } from "framer-motion";
+import { ABOUT_BIO } from "@/data/portfolio";
 import BlurText from "./BlurText/BlurText";
-import CountUp from "./CountUp/CountUp";
 import ShinyText from "./ShinyText/ShinyText";
 
 const SHORT_BEATS = [
@@ -9,12 +9,12 @@ const SHORT_BEATS = [
     text: "Founder & CTO building real software from the metal up.",
   },
   {
-    label: "Craft",
-    text: "When a layer gets in the way, I rebuild it.",
+    label: "Value",
+    text: "Speed without shortcuts, architecture built to scale.",
   },
   {
-    label: "Focus",
-    text: "Rust internals, native desktops, and products people pay for.",
+    label: "Craft",
+    text: "When a layer gets in the way, I rebuild it.",
   },
   {
     label: "Bet",
@@ -22,17 +22,9 @@ const SHORT_BEATS = [
   },
 ];
 
-// Collective live totals fetched from Crates.io, npm, GitHub, and GitHub Releases
-const STATS = [
-  { value: 4805, suffix: "+", separator: ",", label: "Package & release downloads" },
-  { value: 72, suffix: "", separator: "", label: "GitHub stars across repos" },
-  { value: 30, suffix: "", separator: "", label: "Public repositories" },
-  { value: 13, suffix: "", separator: "", label: "Published Rust crates" },
-];
-
 export default function FounderStory() {
   return (
-    <section id="story" className="story-section" aria-label="Founder story">
+    <section id="about" className="story-section" aria-label="About">
       <div className="exhibition-container">
         <motion.div
           className="section-label-wrap"
@@ -42,7 +34,7 @@ export default function FounderStory() {
           transition={{ type: "spring", stiffness: 260, damping: 20 }}
         >
           <ShinyText
-            text="The Story"
+            text="About"
             color="#8a8a93"
             shineColor="#ffffff"
             speed={3.2}
@@ -83,38 +75,24 @@ export default function FounderStory() {
           ))}
         </div>
 
-        <div className="proof-strip">
-          {STATS.map((stat, idx) => (
-            <motion.div
-              key={stat.label}
-              className="proof-item"
-              initial={{ opacity: 0, y: 32, scale: 0.9 }}
-              whileInView={{ opacity: 1, y: 0, scale: 1 }}
-              viewport={{ once: false, amount: 0.2 }}
-              transition={{
-                type: "spring",
-                stiffness: 250,
-                damping: 18,
-                delay: idx * 0.07,
-              }}
-              whileHover={{ y: -6, scale: 1.03 }}
-            >
-              <span className="proof-value tabular">
-                <CountUp
-                  to={stat.value}
-                  suffix={stat.suffix}
-                  separator={stat.separator}
-                  mode="roll"
-                  easing="spring"
-                  duration={1.35}
-                  delay={0.08 + idx * 0.08}
-                  replayOnHover
-                />
-              </span>
-              <span className="proof-label">{stat.label}</span>
-            </motion.div>
-          ))}
-        </div>
+        <motion.div
+          className="about-bio-block"
+          initial={{ opacity: 0, y: 28, filter: "blur(8px)" }}
+          whileInView={{ opacity: 1, y: 0, filter: "blur(0px)" }}
+          viewport={{ once: false, amount: 0.2 }}
+          transition={{
+            type: "spring",
+            stiffness: 220,
+            damping: 22,
+            filter: {
+              duration: 0.48,
+              ease: [0.16, 1, 0.3, 1],
+            },
+          }}
+        >
+          <span className="story-label">Background</span>
+          <p className="about-bio-copy">{ABOUT_BIO}</p>
+        </motion.div>
       </div>
     </section>
   );

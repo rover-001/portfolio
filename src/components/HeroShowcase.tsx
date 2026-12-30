@@ -1,5 +1,5 @@
 import { motion } from "framer-motion";
-import { ArrowUpRight } from "lucide-react";
+import { ArrowDownRight, ArrowUpRight } from "lucide-react";
 import { FOUNDER } from "@/data/portfolio";
 import LightTunnel from "./LightTunnel/LightTunnel";
 import BlurText from "./BlurText/BlurText";
@@ -43,6 +43,7 @@ export default function HeroShowcase() {
 
       <div className="hero-center-overlay">
         <motion.div
+          className="hero-content-stack"
           initial={{ opacity: 0, y: 42, scale: 0.92 }}
           animate={{ opacity: 1, y: 0, scale: 1 }}
           transition={{
@@ -67,6 +68,39 @@ export default function HeroShowcase() {
             />
           </div>
 
+          <motion.div
+            className="hero-actions"
+            initial={{ opacity: 0, y: 18 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{
+              type: "spring",
+              stiffness: 260,
+              damping: 19,
+              delay: 0.36,
+            }}
+          >
+            <motion.a
+              href="#contact"
+              className="hero-cta-primary"
+              whileHover={{ y: -2, scale: 1.03 }}
+              whileTap={{ scale: 0.96 }}
+              transition={{ type: "spring", stiffness: 420, damping: 20 }}
+            >
+              <span>Let&apos;s talk</span>
+              <ArrowDownRight size={16} strokeWidth={1.9} aria-hidden="true" />
+            </motion.a>
+
+            <motion.a
+              href="#about"
+              className="hero-cta-secondary"
+              whileHover={{ y: -2 }}
+              whileTap={{ scale: 0.96 }}
+              transition={{ type: "spring", stiffness: 420, damping: 20 }}
+            >
+              <span>About me</span>
+            </motion.a>
+          </motion.div>
+
           <motion.nav
             className="hero-socials"
             aria-label="Social links"
@@ -76,7 +110,7 @@ export default function HeroShowcase() {
               type: "spring",
               stiffness: 260,
               damping: 19,
-              delay: 0.42,
+              delay: 0.48,
             }}
           >
             {HERO_SOCIALS.map((item) => (

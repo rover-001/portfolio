@@ -43,14 +43,19 @@ function GridPlate({ project, idx }: { project: ProjectEntry; idx: number }) {
   return (
     <motion.article
       className="grid-plate"
-      initial={{ opacity: 0, y: 48, scale: 0.94 }}
-      whileInView={{ opacity: 1, y: 0, scale: 1 }}
+      initial={{ opacity: 0, y: 48, scale: 0.94, filter: "blur(8px)" }}
+      whileInView={{ opacity: 1, y: 0, scale: 1, filter: "blur(0px)" }}
       viewport={{ once: false, amount: 0.14 }}
       transition={{
         type: "spring",
         stiffness: 190,
         damping: 20,
         delay: Math.min((idx % 2) * 0.08, 0.16),
+        filter: {
+          duration: 0.45,
+          ease: [0.16, 1, 0.3, 1],
+          delay: Math.min((idx % 2) * 0.08, 0.16),
+        },
       }}
     >
       <motion.a
@@ -251,7 +256,11 @@ export default function SelectedWork() {
   };
 
   return (
-    <section id="work" className="work-exhibition" aria-label="Selected work">
+    <section
+      id="work"
+      className="work-exhibition"
+      aria-label="Projects and case studies"
+    >
       <div className="exhibition-container">
         <motion.div
           className="section-label-wrap"
@@ -261,7 +270,7 @@ export default function SelectedWork() {
           transition={{ type: "spring", stiffness: 260, damping: 20 }}
         >
           <ShinyText
-            text="Selected Work"
+            text="Projects & Case Studies"
             color="#8a8a93"
             shineColor="#ffffff"
             speed={3.2}
@@ -289,14 +298,19 @@ export default function SelectedWork() {
                 target="_blank"
                 rel="noopener noreferrer"
                 className={`work-row ${isActive ? "is-active" : ""}`}
-                initial={{ opacity: 0, y: 38, scale: 0.96 }}
-                whileInView={{ opacity: 1, y: 0, scale: 1 }}
+                initial={{ opacity: 0, y: 38, scale: 0.96, filter: "blur(10px)" }}
+                whileInView={{ opacity: 1, y: 0, scale: 1, filter: "blur(0px)" }}
                 viewport={{ once: false, amount: 0.2 }}
                 transition={{
                   type: "spring",
                   stiffness: 210,
                   damping: 19,
                   delay: idx * 0.05,
+                  filter: {
+                    duration: 0.48,
+                    ease: [0.16, 1, 0.3, 1],
+                    delay: idx * 0.05,
+                  },
                 }}
                 whileTap={{ scale: 0.985 }}
                 onMouseEnter={() => setHovered(project)}
